@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Choice Quiz</title>
+    <link rel="stylesheet" href="{% static 'emissions/css/quiz.css' %}">
+</head>
+
+<body>
+    <div class="quiz-container" id="quiz">
+        <div class="question-box" id="question">QUESTION</div>
+
+        <div class="options-container" id="options"></div>
+
+        <div class="navigation">
+            <button class="nav-button" id="previous" onclick="previousQuestion()">Previous</button>
+            <button class="nav-button" id="next" onclick="nextQuestion()">Next</button>
+        </div>
+
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div class="completion" id="completion">
+        <h2>Quiz Completed!</h2>
+        <p>You have answered all the questions.</p>
+        <button class="nav-button" onclick="showResults()">View Answers</button>
+    </div>
+
+    <script src="{% static 'emissions/js/quiz.js' %}"></script>
+</body>
+</html>
