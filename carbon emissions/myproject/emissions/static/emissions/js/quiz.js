@@ -1,9 +1,9 @@
 const WEEKS_PER_YEAR = 52;
-const FLIGHTS_PER_RETURN_TRIP = 1;   
+const FLIGHTS_PER_RETURN_TRIP = 1;   // set to 2 if your per-flight figures are one-way
 
 const questions = [
     {
-        key: "transportFactor",       
+        key: "transportFactor",       // kg CO2e per mile
         question: "What transport method do you use most frequently?",
         options: [
             { label: "Petrol car",      value: 0.26 },
@@ -14,7 +14,7 @@ const questions = [
         ]
     },
     {
-        key: "mileage",               
+        key: "mileage",               // miles per year, multiplied by Q1
         question: "How much is your annual mileage?",
         options: [
             { label: "Less than 5,000 miles", value: 5000 },
@@ -24,7 +24,7 @@ const questions = [
         ]
     },
     {
-        key: "diet",                  
+        key: "diet",                  // kg CO2e per year
         question: "What best matches your diet?",
         options: [
             { label: "Meat most days",           value: 3000 },
@@ -35,7 +35,7 @@ const questions = [
         ]
     },
     {
-        key: "home",                  
+        key: "home",                  // kg CO2e per year
         question: "What type of property do you live in?",
         options: [
             { label: "Semi-detached", value: 2190 },
@@ -46,7 +46,7 @@ const questions = [
         ]
     },
     {
-        key: "waste",                 
+        key: "waste",                 // kg CO2e per year, multiplied by recycling
         question: "How much waste does your household produce annually?",
         options: [
             { label: "Very little",   value: 30 },
@@ -57,7 +57,7 @@ const questions = [
         ]
     },
     {
-        key: "flightCount",           
+        key: "flightCount",           // return trips per year
         question: "How many flight return-trips a year do you take?",
         options: [
             { label: "0",   value: 0 },
@@ -68,7 +68,7 @@ const questions = [
         ]
     },
     {
-        key: "flightType",            
+        key: "flightType",            // kg CO2e per flight
         question: "Are your average flights:",
         options: [
             { label: "Short-haul",    value: 144 },
@@ -77,7 +77,7 @@ const questions = [
         ]
     },
     {
-        key: "clothing",              
+        key: "clothing",              // kg CO2e per year
         question: "How many new items of clothing do you buy a year?",
         options: [
             { label: "None", value: 0 },
@@ -87,7 +87,7 @@ const questions = [
         ]
     },
     {
-        key: "recycling",             
+        key: "recycling",             // multiplier applied to the waste answer
         question: "How frequently do you recycle?",
         options: [
             { label: "All the time",      value: 0.4 },
@@ -98,7 +98,7 @@ const questions = [
         ]
     },
     {
-        key: "chocolate",             
+        key: "chocolate",             // kg CO2e per week, multiplied by 52
         question: "How many chocolate bars do you eat in a typical week?",
         options: [
             { label: "0",   value: 0 },
@@ -108,7 +108,7 @@ const questions = [
         ]
     },
     {
-        key: "takeaway",              
+        key: "takeaway",              // kg CO2e per year
         question: "How many times a week do you have a takeaway?",
         options: [
             { label: "Never",              value: 0 },
@@ -122,6 +122,20 @@ const questions = [
 let currentQuestion = 0;
 let selectedAnswers = new Array(questions.length).fill(null);
 let lockedAnswers = new Array(questions.length).fill(false);
+const completionOriginal = document.getElementById("completion").innerHTML;
+
+function restartQuiz() {
+    currentQuestion = 0;
+    selectedAnswers = new Array(questions.length).fill(null);
+    lockedAnswers = new Array(questions.length).fill(false);
+
+    const completion = document.getElementById("completion");
+    completion.innerHTML = completionOriginal;
+    completion.style.display = "none";
+
+    document.getElementById("quiz").style.display = "";
+    displayQuestion();
+}
 
 function displayQuestion() {
     const questionData = questions[currentQuestion];
@@ -217,6 +231,7 @@ function showResults() {
     categories.forEach(c => {
         html += "<p>" + c.name + ": " + Math.round(c.kg).toLocaleString() + " kg CO₂e</p>";
     });
+    html += '<button class="nav-button" onclick="restartQuiz()">Start Over</button>';
 
     document.getElementById("completion").innerHTML = html;
 }
