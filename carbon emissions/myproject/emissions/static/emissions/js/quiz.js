@@ -202,6 +202,7 @@ function getValue(key) {
     return chosen === null ? 0 : questions[i].options[chosen].value;
 }
 
+// this function calculates the total emissions based on the selected answers and returns an object containing the categories and total emissions.
 function calculateEmissions() {
     const categories = [
         { name: "Transport", kg: getValue("transportFactor") * getValue("mileage") },
